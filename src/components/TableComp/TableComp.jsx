@@ -45,7 +45,7 @@ const TableComp = ({ data }) => {
   };
 
   return (
-    <div className="table-container">
+    <>
       <table className="main-table">
         <thead>
           <tr>
@@ -77,7 +77,7 @@ const TableComp = ({ data }) => {
           ))}
         </tbody>
       </table>
-    </div>
+    </>
   );
 };
 

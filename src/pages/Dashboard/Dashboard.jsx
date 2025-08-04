@@ -6,12 +6,26 @@ import TableComp from "../../components/TableComp/TableComp";
 
 const Dashboard = () => {
   const [users, setUsers] = useState([]);
+  const [unchangedUsers, setUnchangedUsers] = useState([]);
   const [loading, setLoading] = useState(false);
   const [searchedItem, setSearchedItem] = useState("");
 
   useEffect(() => {
     getUsers();
   }, []);
+
+  useEffect(() => {
+    if (searchedItem !== "") {
+      const filteredUsers = unchangedUsers.filter(
+        (item) =>
+          String(item?.id) === searchedItem ||
+          item?.name?.toLocaleLowerCase()?.includes(searchedItem)
+      );
+      setUsers(filteredUsers);
+    } else {
+      setUsers(unchangedUsers);
+    }
+  }, [searchedItem]);
 
   const getUsers = async () => {
     try {
@@ -20,6 +34,7 @@ const Dashboard = () => {
       console.log(response);
       if (response?.status == 200) {
         setUsers(response?.data);
+        setUnchangedUsers(response?.data);
         setLoading(false);
       }
     } catch (err) {
@@ -43,9 +58,15 @@ const Dashboard = () => {
             />
           </div>
 
-          <div className="table-container">
-            <TableComp data={users} />
-          </div>
+          {users?.length > 0 ? (
+            <div className="table-container">
+              <TableComp data={users} />
+            </div>
+          ) : (
+            <div>
+              <h3>No User Found</h3>
+            </div>
+          )}
         </div>
       )}
     </>
