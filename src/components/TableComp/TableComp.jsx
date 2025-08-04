@@ -1,6 +1,7 @@
 import "./TableComp.css";
 import { useMemo, useState } from "react";
 
+// Column name for dynamic rendering
 const columns = [
   { label: "Id", key: "id", sortable: true },
   { label: "Name", key: "name", sortable: true },
@@ -14,6 +15,7 @@ const TableComp = ({ data }) => {
     method: "ascending",
   });
 
+  // For sorting the data on the basis of the key
   const sortedData = useMemo(() => {
     let dataForSorting = [...data];
     if (sorting?.key !== null) {
@@ -30,6 +32,7 @@ const TableComp = ({ data }) => {
     return dataForSorting;
   }, [sorting, data]);
 
+  // Function for calling the sorting
   const requestSorting = (key) => {
     let method = "ascending";
     if (sorting.key === key && sorting.method === "ascending") {
@@ -38,8 +41,8 @@ const TableComp = ({ data }) => {
     setSorting({ key, method });
   };
 
+  // Method for rendering the icon 
   const getSortingIcon = (isSortable) => {
-    console.log("Sort !!");
     if (!isSortable) return null;
     return sorting.method === "ascending" ? " 🔼" : " 🔽";
   };

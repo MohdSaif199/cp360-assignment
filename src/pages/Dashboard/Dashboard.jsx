@@ -10,10 +10,12 @@ const Dashboard = () => {
   const [loading, setLoading] = useState(false);
   const [searchedItem, setSearchedItem] = useState("");
 
+  //   Fetching data from the API
   useEffect(() => {
     getUsers();
   }, []);
 
+  //   Code for filtering the data on basis of name and id
   useEffect(() => {
     if (searchedItem !== "") {
       const filteredUsers = unchangedUsers.filter(
@@ -27,11 +29,11 @@ const Dashboard = () => {
     }
   }, [searchedItem]);
 
+  //   Function to call the API
   const getUsers = async () => {
     try {
       setLoading(true);
       const response = await getUserService();
-      console.log(response);
       if (response?.status == 200) {
         setUsers(response?.data);
         setUnchangedUsers(response?.data);
