@@ -10,7 +10,6 @@ const Dashboard = () => {
   const [loading, setLoading] = useState(false);
   const [searchedItem, setSearchedItem] = useState("");
 
-  //   Fetching data from the API
   useEffect(() => {
     getUsers();
   }, []);
